@@ -82,12 +82,21 @@
         ok.style.display = "block";
         btn.disabled = false;
       };
+
+      var gpk = {
+        "Launch - $1,750": "Launch — $1,750",
+        "Grow - $3,250 (Most Popular)": "Grow — $3,250 (Most Popular)",
+        "Dominate - $5,500": "Dominate — $5,500",
+        "Not sure yet - Help me choose": "Not sure yet — Help me choose",
+      };
+
       var gd = new URLSearchParams();
       gd.append("entry.783677615", d.get("name"));
       gd.append("entry.1533936755", d.get("company"));
       gd.append("entry.1655224522", d.get("email"));
       gd.append("entry.162271363", d.get("phone"));
-      gd.append("entry.24668684", d.get("package"));
+      gd.append("entry.24668684", gpk[d.get("package")] || d.get("package"));
+      // gd.append("entry.24668684", d.get("package"));
       fetch(
         "https://docs.google.com/forms/d/e/1FAIpQLSc-1ba4xqii4LBGojKWiS3cZWChIaiGtlWWEvcaqJkV0jjeDw/formResponse",
         { method: "POST", mode: "no-cors", body: gd },
